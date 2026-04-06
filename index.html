@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List &amp; Meeting Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <h1 class="app-title"><span class="title-icon">🗓️</span>To-Do List &amp; Meeting Planner</h1>
+
+    <section class="panel">
+      <h2>Add Task</h2>
+      <form id="addTaskForm" class="add-task-form" novalidate>
+        <input id="taskTitle" name="taskTitle" type="text" placeholder="Task Title" autocomplete="off" required>
+        <input id="taskDate" name="taskDate" type="date" required>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+      <p id="taskError" class="form-error" aria-live="polite"></p>
+    </section>
+
+    <section class="tasks-section">
+      <h2>Tasks</h2>
+      <div id="tasksList" class="tasks-list" aria-live="polite"></div>
+    </section>
+
+    <section class="panel calendar-panel">
+      <h2>Calendar</h2>
+      <div id="calendarEntries" class="calendar-entries"></div>
+    </section>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="meetingModalTitle">
+      <div class="modal-header">
+        <h3 id="meetingModalTitle">Create Meeting</h3>
+        <button id="closeModal" type="button" class="icon-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="meetingForm" novalidate>
+        <div class="modal-body">
+          <input id="meetingTitle" name="meetingTitle" type="text" autocomplete="off" required>
+          <input id="meetingDate" name="meetingDate" type="date" required>
+
+          <div class="time-input-wrap">
+            <div class="time-control">
+              <input id="meetingTime" name="meetingTime" type="text" inputmode="none" readonly required>
+              <button id="toggleTimePicker" type="button" class="time-icon-btn" aria-label="Open time picker">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 3.5a.75.75 0 0 1 .75.75v3.2l2.25 1.35a.75.75 0 0 1-.76 1.29l-2.6-1.56a.75.75 0 0 1-.36-.64V4.25A.75.75 0 0 1 8 3.5z"></path>
+                  <path d="M8 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm0 1.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div id="timePicker" class="time-picker hidden">
+              <div class="time-picker-head">
+                <span id="selectedHour" class="picker-chip">09</span>
+                <span id="selectedMinute" class="picker-chip">05</span>
+                <span id="selectedPeriod" class="picker-chip">PM</span>
+              </div>
+              <div class="time-picker-body">
+                <div id="hourOptions" class="time-col"></div>
+                <div id="minuteOptions" class="time-col"></div>
+                <div id="periodOptions" class="time-col"></div>
+              </div>
+            </div>
+          </div>
+
+          <input id="meetingAttendees" name="meetingAttendees" type="text" placeholder="Attendees (comma separated)" autocomplete="off">
+          <p id="meetingError" class="form-error" aria-live="polite"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Save Meeting</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
